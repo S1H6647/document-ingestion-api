@@ -1,0 +1,40 @@
+Project Kickoff Notes
+=====================
+
+Team: PalmMindAI document ingestion group
+Date: 2026-12-09
+Author: Demo User
+
+Summary
+-------
+We met to review the new Document Ingestion API. The service accepts PDF and
+TXT files, extracts the text, splits it into chunks, and stores embeddings in
+Qdrant. Metadata lives in SQLite.
+
+Decisions
+---------
+1. Keep the first version small: two endpoints only, /upload and /documents.
+2. Support two chunking strategies. Fixed chunking splits every 500 characters
+   with a 50 character overlap. Paragraph chunking groups paragraphs and merges
+   them until a chunk is about 800 characters.
+3. Use the all-MiniLM-L6-v2 sentence-transformers model for embeddings.
+   Vectors are 384 numbers long and use cosine distance in Qdrant.
+
+Action Items
+------------
+- Demo User: upload a sample PDF and a sample TXT file to test both chunkers.
+- Demo User: check the Qdrant dashboard to confirm chunk payloads look correct.
+- Demo User: write a short README section explaining how to run the tests.
+
+Next Meeting
+------------
+We will add a search endpoint that takes a question, embeds it, and returns the
+closest stored chunks. After that we can add a delete endpoint.
+
+Notes
+-----
+The API should reject anything that is not a .pdf or .txt file with a 400 error.
+Empty or unreadable files should also return a clear error message.
+
+This file is intentionally short and has several paragraphs so you can test the
+paragraph chunking strategy as well as the fixed strategy.
